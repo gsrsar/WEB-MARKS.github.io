@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GSR Mark Management System</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#fbc2eb,#a6c1ee);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.card{
+  background:#fff;
+  width:400px;
+  padding:20px;
+  border-radius:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+h1{text-align:center;color:purple;margin-bottom:5px;}
+h2{text-align:center;color:#1e40af;margin:5px 0;}
+.sub{text-align:center;font-size:14px;color:#444;margin-bottom:15px;}
+
+select,button{
+  width:100%;
+  padding:8px;
+  margin-top:10px;
+  border-radius:6px;
+  font-size:14px;
+}
+button{
+  background:#2563eb;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+button:hover{background:#1e40af;}
+
+.blue{color:blue;}
+.red{color:red;}
+
+.total-box{
+  background:#fef9c3;
+  border-radius:12px;
+  text-align:center;
+  padding:10px;
+  margin-top:10px;
+}
+.total{
+  font-size:36px;
+  font-weight:bold;
+  color:purple;
+}
+
+.pass{color:green;font-weight:bold;text-align:center;}
+.fail{color:red;font-weight:bold;text-align:center;}
+.withheld{color:#b45309;font-weight:bold;text-align:center;}
+
+.progress{
+  background:#ddd;
+  border-radius:10px;
+  height:15px;
+  margin-top:10px;
+}
+.progress-bar{
+  height:100%;
+  background:green;
+  border-radius:10px;
+  width:0%;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+  <h1>🎓 GSR Mark Management System</h1>
+  <h2>HALF YEARLY PHYSICS MARK</h2>
+  <div class="sub">STD 12 – A2 SECTION</div>
+
+  <select id="student">
+    <option value="">Select Student Name</option>
+  </select>
+
+  <button onclick="showResult()">View Result</button>
+  <div id="result"></div>
+</div>
+
+<script>
+const students = {
+  "Akshiya": {theory:"ABSENT", practical:30},
+  "Arthi": {theory:37, practical:29},
+  "Bavatarini": {theory:57, practical:30},
+  "Hemalatha": {theory:26, practical:20},
+  "Janiiya": {theory:49, practical:30},
+  "Kavya Sree": {theory:65, practical:30},
+  "Lakshmi Praba": {theory:31, practical:30},
+  "Oviya": {theory:32, practical:25},
+  "Priya Dharshini": {theory:67, practical:30},
+  "Reena": {theory:38, practical:30},
+  "Sharmi": {theory:24, practical:24},
+  "Sri vishnudurga": {theory:39, practical:20},
+  "Thivisha": {theory:41, practical:30},
+  "Balamurugan": {theory:68, practical:30},
+  "Jotheswaran": {theory:42, practical:29},
+  "Nirosh": {theory:16, practical:24},
+  "Pushkaran": {theory:48, practical:30},
+  "Raghul": {theory:22, practical:25},
+  "Rohith": {theory:40, practical:29},
+  "Rogeeth": {theory:18, practical:25},
+  "Sakthipriyan": {theory:52, practical:30},
+  "Sanjay": {theory:39, practical:29},
+  "Sanjeev": {theory:35, practical:30},
+  "Santhosh": {theory:25, practical:29},
+  "Saranavan": {theory:21, practical:29},
+  "Senthil Murugan": {theory:48, practical:30},
+  "Sri Sanjai": {theory:21, practical:20},
+  "Sudharchanan": {theory:40, practical:30},
+  "Vignesh": {theory:35, practical:30},
+  "Vinith Kumar": {theory:55, practical:30}
+};
+
+// populate dropdown
+const select = document.getElementById("student");
+for (let name in students) {
+  const option = document.createElement("option");
+  option.value = name;
+  option.textContent = name;
+  select.appendChild(option);
+}
+
+function showResult(){
+  const name = select.value;
+  if(!name) return;
+
+  const s = students[name];
+  let html = `
+    <p class="blue"><b>Theory Marks (70):</b> ${s.theory}</p>
+    <p class="red"><b>Practical Marks (30):</b> ${s.practical}</p>
+  `;
+
+  // ABSENT handling
+  if(s.theory === "ABSENT"){
+    html += `
+      <div class="total-box">
+        <div class="total">—</div>
+      </div>
+      <p class="withheld">Result : WITHHELD / ABSENT</p>
+    `;
+  } else {
+    const total = s.theory + s.practical;
+    const pass = s.theory >= 15;
+
+    html += `
+      <div class="total-box">
+        <div>TOTAL MARK</div>
+        <div class="total">${total} / 100</div>
+      </div>
+
+      <p class="${pass ? "pass":"fail"}">
+        Theory Result : ${pass ? "PASS":"FAIL"}
+      </p>
+
+      <div class="progress">
+        <div class="progress-bar" style="width:${total}%"></div>
+      </div>
+      <div style="text-align:right;font-size:12px;">${total}%</div>
+    `;
+  }
+
+  document.getElementById("result").innerHTML = html;
+}
+</script>
+</body>
+</html>
